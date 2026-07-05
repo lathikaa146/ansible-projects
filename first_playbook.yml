@@ -1,0 +1,19 @@
+---
+- name: My First Playbook
+  hosts: localhost
+  connection: local
+
+  tasks:
+    - name: Create a directory
+      file:
+        path: /tmp/myproject
+        state: directory
+
+    - name: Create a file with text
+      copy:
+        content: "Hello! This is my first Ansible automation."
+        dest: /tmp/myproject/hello.txt
+
+    - name: Print a message
+      debug:
+        msg: "Playbook ran successfully!"
